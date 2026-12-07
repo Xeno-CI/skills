@@ -1,0 +1,21 @@
+skills/ios-build-doctor/scripts/diagnose_log.py
+  s_bd29ed2c86f6d2::t_84a18b9c8c2f95 1-159
+tests/test_ios_build_doctor.py
+  s_bd29ed2c86f6d2::t_9071eee6baffa8 1-149
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0c9117d7db30e5e6bea61fce6866a543d406d450",
+  "prompts": {},
+  "sessions": {
+    "s_bd29ed2c86f6d2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e5200ae0-aa09-46b5-838f-62c2fd1f1129",
+        "model": "unknown"
+      },
+      "human_author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
