@@ -65,6 +65,15 @@ def statuses(report, check):
 
 
 class PreflightTest(unittest.TestCase):
+    def test_xcodegen_folder_without_project_is_unverified_not_pass(self):
+        with tempfile.TemporaryDirectory() as root:
+            write(os.path.join(root, "project.yml"), "name: Demo\n")
+            write(os.path.join(root, "App", "App.swift"), "@AppStorage(\"k\") var k = \"\"\n")
+            code, report = run(root)
+            self.assertEqual(code, 2)
+            self.assertEqual(report["verdict"], "UNVERIFIED")
+            self.assertIn("xcodegen generate", report["findings"][0]["message"])
+
     def test_clean_app_passes(self):
         with tempfile.TemporaryDirectory() as root:
             make_app(root, source="let defaults = UserDefaults.standard\n", privacy_types=["NSPrivacyAccessedAPICategoryUserDefaults"])

@@ -492,7 +492,12 @@ def run_source(args, report):
             chosen = (project, target, scheme)
             break
     if not chosen:
-        report.add("UNVERIFIED", "app target", "No iOS app target was found; pass the folder holding the .xcodeproj, or --scheme.")
+        generator = next((name for name in ("project.yml", "project.json", "Project.swift") if os.path.isfile(os.path.join(root, name))), None)
+        if generator:
+            message = f"Nothing was checked: {generator} generates the Xcode project and no .xcodeproj exists yet. Run xcodegen generate (project.yml/project.json) or tuist generate (Project.swift) first, or check the built app with --ipa."
+        else:
+            message = "Nothing was checked: no iOS app target was found; pass the folder holding the .xcodeproj, or --scheme."
+        report.add("UNVERIFIED", "app target", message)
         return None
     project, target, scheme = chosen
     configuration = args.configuration or (scheme.archive_configuration if scheme and scheme.archive_configuration else None) or ("Release" if "Release" in project.configuration_names else project.default_configuration or "Release")
@@ -575,7 +580,7 @@ def run_ipa(args, report):
         return {"ipa": args.ipa, "app": apps[0]}
 
 
-def render(report, context):
+def render(report, context, verdict):
     lines = []
     if context:
         lines.append("testflight-preflight: " + ", ".join(f"{k} {v}" for k, v in context.items() if v and k != "extensions"))
@@ -590,7 +595,7 @@ def render(report, context):
         if item.get("fix"):
             lines.append(f"  fix: {item['fix']}")
     fails = report.count("FAIL")
-    lines.append(f"{'FAIL' if fails else 'PASS'}: {fails} FAIL, {report.count('WARN')} WARN, {report.count('UNVERIFIED')} UNVERIFIED, {report.count('OK')} OK")
+    lines.append(f"{verdict}: {fails} FAIL, {report.count('WARN')} WARN, {report.count('UNVERIFIED')} UNVERIFIED, {report.count('OK')} OK")
     if platform.system() != "Darwin":
         lines.append(MAC_LINE)
     return "\n".join(lines)
@@ -616,11 +621,12 @@ def main():
         print(f"could not read input: {error}", file=sys.stderr)
         return 2
     fails = report.count("FAIL")
+    verdict = "FAIL" if fails else "PASS" if context else "UNVERIFIED"
     if args.json:
-        print(json.dumps({"verdict": "FAIL" if fails else "PASS", "context": context, "findings": report.findings}, indent=2))
+        print(json.dumps({"verdict": verdict, "context": context, "findings": report.findings}, indent=2))
     else:
-        print(render(report, context))
-    return 1 if fails else 0
+        print(render(report, context, verdict))
+    return 1 if fails else 0 if context else 2
 
 
 if __name__ == "__main__":
