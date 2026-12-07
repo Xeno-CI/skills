@@ -1,0 +1,16 @@
+skills/testflight-preflight/scripts/preflight.py
+  h_e90f0321dd544b 495-500,583,598,624,626,628-629
+tests/test_testflight_preflight.py
+  h_e90f0321dd544b 68-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3a00892bed0a6cce0c39a91986c4e153cf041e70",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
