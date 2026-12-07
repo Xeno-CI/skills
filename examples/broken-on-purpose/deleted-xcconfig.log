@@ -1,0 +1,13 @@
+case: deleted-xcconfig
+broken: IceCubesApp-release.xcconfig (Release base configuration, sets DEVELOPMENT_TEAM) deleted.
+skill: ios-build-doctor
+$ python3 skills/ios-build-doctor/scripts/project_map.py .
+ios-build-doctor project map: FAIL (1 FAIL, 0 WARN, 0 UNVERIFIED)
+App: IceCubesApp in IceCubesApp.xcodeproj, scheme IceCubesApp, configuration Release
+  bundle id $(BUNDLE_ID_PREFIX).IceCubesApp, minimum iOS 18.5, Swift 6.0
+Xcode needed: 26.0 or newer (Packages/Account/Package.swift swift-tools-version 6.2)
+Build command: xcodebuild -project 'IceCubesApp.xcodeproj' -scheme 'IceCubesApp' -configuration Release -destination 'generic/platform=iOS Simulator' build
+FAIL xcconfig-missing: IceCubesApp (Release) uses IceCubesApp-release.xcconfig, which is not in the checkout
+  fix: Restore the file or remove the base configuration reference in the project.
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+EXIT=1

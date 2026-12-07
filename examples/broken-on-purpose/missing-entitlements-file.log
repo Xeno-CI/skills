@@ -1,0 +1,38 @@
+case: missing-entitlements-file
+broken: NetNewsWire iOS entitlements file deleted while CODE_SIGN_ENTITLEMENTS still points at it.
+skill: ios-signing-check
+$ python3 skills/ios-signing-check/scripts/check_signing.py .
+OK: NetNewsWire-iOS bundle identifier: com.ranchero.NetNewsWire.iOS.
+OK: NetNewsWire-iOS code sign style: Automatic.
+OK: NetNewsWire-iOS code sign identity: not explicitly set.
+FAIL: xcconfig/NetNewsWire_iOSapp_target.xcconfig:7: NetNewsWire-iOS entitlements file iOS/Resources/NetNewsWire.entitlements is missing.
+UNVERIFIED: No provisioning profile for NetNewsWire-iOS was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire iOS Share Extension bundle identifier: com.ranchero.NetNewsWire.iOS.Share-Extension.
+OK: NetNewsWire iOS Share Extension code sign style: Automatic.
+OK: NetNewsWire iOS Share Extension code sign identity: not explicitly set.
+OK: iOS/ShareExtension/NetNewsWire_iOS_ShareExtension.entitlements: NetNewsWire iOS Share Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire iOS Share Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire iOS Widget Extension bundle identifier: com.ranchero.NetNewsWire.iOS.SpringboardWidgets.
+OK: NetNewsWire iOS Widget Extension code sign style: Automatic.
+OK: NetNewsWire iOS Widget Extension code sign identity: not explicitly set.
+OK: Widget/NetNewsWire_iOS_WidgetExtension.entitlements: NetNewsWire iOS Widget Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire iOS Widget Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire bundle identifier: com.ranchero.NetNewsWire-Evergreen.
+OK: NetNewsWire code sign style: Automatic.
+OK: NetNewsWire code sign identity: not explicitly set.
+OK: Mac/Resources/NetNewsWire.entitlements: NetNewsWire entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Subscribe to Feed bundle identifier: com.ranchero.NetNewsWire-Evergreen.SubscribeToFeed.
+OK: Subscribe to Feed code sign style: Automatic.
+OK: Subscribe to Feed code sign identity: not explicitly set.
+OK: Mac/SafariExtension/Subscribe_to_Feed.entitlements: Subscribe to Feed entitlements plist parses.
+UNVERIFIED: No provisioning profile for Subscribe to Feed was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire Share Extension bundle identifier: com.ranchero.NetNewsWire-Evergreen.Mac.ShareExtension.
+OK: NetNewsWire Share Extension code sign style: Automatic.
+OK: NetNewsWire Share Extension code sign identity: not explicitly set.
+OK: Mac/ShareExtension/ShareExtension.entitlements: NetNewsWire Share Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire Share Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+missing-entitlements-file: FAIL=1, WARN=0, UNVERIFIED=7, OK=23
+EXIT=1

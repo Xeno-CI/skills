@@ -1,0 +1,128 @@
+repo: wikipedia-ios
+commit: 882875b8c0889eebf91efe5fe715b9b331f54b62
+
+## project_map
+$ python3 skills/ios-build-doctor/scripts/project_map.py <repo>
+ios-build-doctor project map: OK (0 FAIL, 0 WARN, 0 UNVERIFIED)
+App: Wikipedia in Wikipedia.xcodeproj, scheme Wikipedia, configuration Release
+  bundle id org.wikimedia.wikipedia, minimum iOS 17.6, Swift 5.0
+Xcode needed: 26.0 or newer (WMFComponents/Package.swift swift-tools-version 6.2)
+Build command: xcodebuild -project 'Wikipedia.xcodeproj' -scheme 'Wikipedia' -configuration Release -destination 'generic/platform=iOS Simulator' build
+Other iOS app targets: Alpha (Alpha), Experimental (Experimental)
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## check_signing
+$ python3 skills/ios-signing-check/scripts/check_signing.py <repo>
+OK: Alpha bundle identifier: org.wikimedia.wikipedia.tfbeta.
+OK: Alpha code sign style: Automatic.
+OK: Alpha code sign identity: not explicitly set.
+OK: Wikipedia/Wikipedia.entitlements: Alpha entitlements plist parses.
+UNVERIFIED: No provisioning profile for Alpha was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: ContinueReadingWidget bundle identifier: org.wikimedia.wikipedia.tfbeta.ContinueReadingWidget.
+OK: ContinueReadingWidget code sign style: Automatic.
+OK: ContinueReadingWidget code sign identity: not explicitly set.
+OK: ContinueReadingWidget/ContinueReadingWidget.entitlements: ContinueReadingWidget entitlements plist parses.
+UNVERIFIED: No provisioning profile for ContinueReadingWidget was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NotificationServiceExtension bundle identifier: org.wikimedia.wikipedia.tfbeta.NotificationServiceExtension.
+OK: NotificationServiceExtension code sign style: Automatic.
+OK: NotificationServiceExtension code sign identity: not explicitly set.
+OK: NotificationServiceExtension/NotificationServiceExtension.entitlements: NotificationServiceExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NotificationServiceExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WidgetsExtension bundle identifier: org.wikimedia.wikipedia.tfbeta.Widgets.
+OK: WidgetsExtension code sign style: Automatic.
+OK: WidgetsExtension code sign identity: not explicitly set.
+OK: Widgets/WidgetsExtension.entitlements: WidgetsExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for WidgetsExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Wikipedia bundle identifier: org.wikimedia.wikipedia.
+OK: Wikipedia code sign style: Automatic.
+OK: Wikipedia code sign identity: not explicitly set.
+OK: Wikipedia/Wikipedia.entitlements: Wikipedia entitlements plist parses.
+UNVERIFIED: No provisioning profile for Wikipedia was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: ContinueReadingWidget bundle identifier: org.wikimedia.wikipedia.ContinueReadingWidget.
+OK: ContinueReadingWidget code sign style: Automatic.
+OK: ContinueReadingWidget code sign identity: not explicitly set.
+OK: ContinueReadingWidget/ContinueReadingWidget.entitlements: ContinueReadingWidget entitlements plist parses.
+OK: Wikipedia Stickers bundle identifier: org.wikimedia.wikipedia.WikipediaStickers.
+OK: Wikipedia Stickers code sign style: Automatic.
+OK: Wikipedia Stickers code sign identity: not explicitly set.
+UNVERIFIED: No provisioning profile for Wikipedia Stickers was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WidgetsExtension bundle identifier: org.wikimedia.wikipedia.Widgets.
+OK: WidgetsExtension code sign style: Automatic.
+OK: WidgetsExtension code sign identity: not explicitly set.
+OK: Widgets/WidgetsExtension.entitlements: WidgetsExtension entitlements plist parses.
+OK: NotificationServiceExtension bundle identifier: org.wikimedia.wikipedia.NotificationServiceExtension.
+OK: NotificationServiceExtension code sign style: Automatic.
+OK: NotificationServiceExtension code sign identity: not explicitly set.
+OK: NotificationServiceExtension/NotificationServiceExtension.entitlements: NotificationServiceExtension entitlements plist parses.
+OK: Experimental bundle identifier: org.wikimedia.wikipedia.tfalpha.
+OK: Experimental code sign style: Automatic.
+OK: Experimental code sign identity: not explicitly set.
+OK: Wikipedia/Wikipedia.entitlements: Experimental entitlements plist parses.
+UNVERIFIED: No provisioning profile for Experimental was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: ContinueReadingWidget bundle identifier: org.wikimedia.wikipedia.tfalpha.ContinueReadingWidget.
+OK: ContinueReadingWidget code sign style: Automatic.
+OK: ContinueReadingWidget code sign identity: not explicitly set.
+OK: ContinueReadingWidget/ContinueReadingWidget.entitlements: ContinueReadingWidget entitlements plist parses.
+OK: NotificationServiceExtension bundle identifier: org.wikimedia.wikipedia.tfalpha.NotificationServiceExtension.
+OK: NotificationServiceExtension code sign style: Automatic.
+OK: NotificationServiceExtension code sign identity: not explicitly set.
+OK: NotificationServiceExtension/NotificationServiceExtension.entitlements: NotificationServiceExtension entitlements plist parses.
+OK: WidgetsExtension bundle identifier: org.wikimedia.wikipedia.tfalpha.Widgets.
+OK: WidgetsExtension code sign style: Automatic.
+OK: WidgetsExtension code sign identity: not explicitly set.
+OK: Widgets/WidgetsExtension.entitlements: WidgetsExtension entitlements plist parses.
+OK: Wikipedia bundle identifier: org.wikimedia.wikipedia.
+OK: Wikipedia code sign style: Automatic.
+OK: Wikipedia code sign identity: not explicitly set.
+OK: Wikipedia/Wikipedia.entitlements: Wikipedia entitlements plist parses.
+OK: ContinueReadingWidget bundle identifier: org.wikimedia.wikipedia.ContinueReadingWidget.
+OK: ContinueReadingWidget code sign style: Automatic.
+OK: ContinueReadingWidget code sign identity: not explicitly set.
+OK: ContinueReadingWidget/ContinueReadingWidget.entitlements: ContinueReadingWidget entitlements plist parses.
+OK: Wikipedia Stickers bundle identifier: org.wikimedia.wikipedia.WikipediaStickers.
+OK: Wikipedia Stickers code sign style: Automatic.
+OK: Wikipedia Stickers code sign identity: not explicitly set.
+OK: WidgetsExtension bundle identifier: org.wikimedia.wikipedia.Widgets.
+OK: WidgetsExtension code sign style: Automatic.
+OK: WidgetsExtension code sign identity: not explicitly set.
+OK: Widgets/WidgetsExtension.entitlements: WidgetsExtension entitlements plist parses.
+OK: NotificationServiceExtension bundle identifier: org.wikimedia.wikipedia.NotificationServiceExtension.
+OK: NotificationServiceExtension code sign style: Automatic.
+OK: NotificationServiceExtension code sign identity: not explicitly set.
+OK: NotificationServiceExtension/NotificationServiceExtension.entitlements: NotificationServiceExtension entitlements plist parses.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+wiki: FAIL=0, WARN=0, UNVERIFIED=8, OK=70
+
+
+## preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py <repo>
+testflight-preflight: project Wikipedia.xcodeproj, target Wikipedia, scheme Wikipedia, configuration Release
+UNVERIFIED app icon: Icon set wikipedia-app-icon was not found in any asset catalog or .icon file under the project folder.
+  fix: Check that wikipedia-app-icon.appiconset or wikipedia-app-icon.icon is part of the app target.
+UNVERIFIED privacy manifest: Whether each PrivacyInfo.xcprivacy is a member of the app target (Copy Bundle Resources) needs Xcode or the built .app.
+FAIL [ITMS-91053] required reason API WMFData/Sources/WMFData/Store/WMFSharedContainerCache.swift:108: file timestamps is used here but no privacy manifest declares NSPrivacyAccessedAPICategoryFileTimestamp.
+  fix: Add an NSPrivacyAccessedAPITypes entry for NSPrivacyAccessedAPICategoryFileTimestamp with the approved reason code that matches this use.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+FAIL: 1 FAIL, 0 WARN, 7 UNVERIFIED, 8 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## detect_stack
+$ python3 skills/ios-without-mac/scripts/detect_stack.py <repo>
+Stack: native-ios (Native iOS)
+create project: macOS no; this OS: Use the framework's project generator or create source files; Mac: Same project generator, if desired; without a Mac: Not needed
+write code: macOS depends; this OS: Edit shared code; native iOS-specific source needs an Apple toolchain for complete validation; Mac: Use Xcode for native iOS source; without a Mac: Remote Mac or CI for native validation
+run on iOS simulator: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac or CI macOS runner; Expo EAS Build for Expo projects
+run on physical iPhone: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: Connect iPhone, select its destination in Xcode or the framework tooling, then run; without a Mac: Remote/cloud Mac or CI macOS runner with device access
+compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
+update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+

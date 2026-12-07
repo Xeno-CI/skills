@@ -1,0 +1,17 @@
+repo: bluesky social-app (Expo)
+commit: 24ca7c1ccf71a82fcbf23fe04b363ae488543f96
+
+## detect_stack
+$ python3 skills/ios-without-mac/scripts/detect_stack.py <repo>
+Stack: expo (Expo, React Native, no ios/ folder: Expo generates it at build time)
+create project: macOS no; this OS: Use the framework's project generator or create source files; Mac: Same project generator, if desired; without a Mac: Not needed
+write code: macOS depends; this OS: Edit shared code; native iOS-specific source needs an Apple toolchain for complete validation; Mac: Use Xcode for native iOS source; without a Mac: Remote Mac or CI for native validation
+run on iOS simulator: macOS yes; this OS: Run available static checks instead: npx expo export --platform ios; Mac: eas build --platform ios (cloud build); or npx expo run:ios then xcodebuild archive; without a Mac: Remote/cloud Mac or CI macOS runner; Expo EAS Build for Expo projects
+run on physical iPhone: macOS yes; this OS: Run available static checks instead: npx expo export --platform ios; Mac: Connect iPhone, select its destination in Xcode or the framework tooling, then run; without a Mac: Remote/cloud Mac or CI macOS runner with device access
+compile iOS binary: macOS yes; this OS: Run available checks instead: npx expo export --platform ios; Mac: eas build --platform ios (cloud build); or npx expo run:ios then xcodebuild archive; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
+update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
+UNVERIFIED app.config.js: Dynamic Expo config was not evaluated; verify the resolved ios.bundleIdentifier with npx expo config --type public.
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+

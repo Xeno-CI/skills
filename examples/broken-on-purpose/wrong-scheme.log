@@ -1,0 +1,18 @@
+case: wrong-scheme
+broken: CI builds scheme IceCubes, which does not exist (the shared scheme is IceCubesApp); log text is the message xcodebuild prints for this case.
+skill: ios-build-doctor
+$ python3 skills/ios-build-doctor/scripts/project_map.py .
+ios-build-doctor project map: OK (0 FAIL, 0 WARN, 0 UNVERIFIED)
+App: IceCubesApp in IceCubesApp.xcodeproj, scheme IceCubesApp, configuration Release
+  bundle id com.thomasricouard.IceCubesApp, minimum iOS 18.5, Swift 6.0
+Xcode needed: 26.0 or newer (Packages/Account/Package.swift swift-tools-version 6.2)
+Build command: xcodebuild -project 'IceCubesApp.xcodeproj' -scheme 'IceCubesApp' -configuration Release -destination 'generic/platform=iOS Simulator' build
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+EXIT=0
+
+$ python3 skills/ios-build-doctor/scripts/diagnose_log.py build.log --project .
+ios-build-doctor log: FAIL
+FAIL scheme-missing (line 4: xcodebuild: error: The project named "IceCubesApp" does not contain a scheme named "IceCubes". The "-list" option can be used to find the names of the schemes in the project.)
+  shared schemes in the project: IceCubesActionExtension, IceCubesApp, IceCubesAppWidgetsExtensionExtension, IceCubesNotifications, IceCubesShareExtension
+  fix: There is no shared scheme named IceCubes in IceCubesApp. A scheme visible in local Xcode may be a per-user scheme that is not committed.
+EXIT=1

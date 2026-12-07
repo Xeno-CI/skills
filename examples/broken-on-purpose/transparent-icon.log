@@ -1,0 +1,16 @@
+case: transparent-icon
+broken: NetNewsWire's 1024 App Store icon replaced by a fully transparent RGBA PNG (ITMS-90717).
+skill: testflight-preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py .
+testflight-preflight: project NetNewsWire.xcodeproj, target NetNewsWire-iOS, scheme NetNewsWire-iOS, configuration Release
+FAIL [ITMS-90717] app icon iOS/Resources/Assets.xcassets/AppIcon.appiconset/Icon_1024x1024.png: Icon_1024x1024.png has transparent pixels; the App Store icon must be opaque.
+  fix: Export the 1024px icon without transparency (flatten onto a background colour).
+UNVERIFIED privacy manifest: Whether each PrivacyInfo.xcprivacy is a member of the app target (Copy Bundle Resources) needs Xcode or the built .app.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+FAIL: 1 FAIL, 0 WARN, 6 UNVERIFIED, 7 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+EXIT=1

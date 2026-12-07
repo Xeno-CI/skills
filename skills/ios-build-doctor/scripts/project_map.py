@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import os
 import platform
@@ -44,6 +45,18 @@ def git_ignored(root: str, path: str) -> Optional[bool]:
     if result.returncode in (0, 1):
         return result.returncode == 0
     return None
+
+
+def listed_in_gitignore(root: str, name: str) -> bool:
+    for path in walk_files(root, names={".gitignore"}, max_depth=3):
+        try:
+            with open(path, encoding="utf-8", errors="replace") as handle:
+                patterns = [line.strip().lstrip("/") for line in handle if line.strip() and not line.startswith("#")]
+        except OSError:
+            continue
+        if any(fnmatch.fnmatch(name, pattern) or pattern.endswith("/" + name) for pattern in patterns):
+            return True
+    return False
 
 
 def pick_configuration(project: Project, scheme: Optional[Scheme]) -> str:
@@ -184,6 +197,8 @@ def mapping(root: str) -> Dict[str, Any]:
                     missing = label[len("missing xcconfig "):]
                     full = os.path.normpath(os.path.join(project.dir, missing))
                     ignored = git_ignored(root, full)
+                    if ignored is None:
+                        ignored = listed_in_gitignore(root, os.path.basename(missing))
                     if ignored:
                         findings.append(finding("WARN", "xcconfig-generated", f"{target.name} ({configuration}) uses {missing}, which is git-ignored and not present", "Run the project's setup script that creates it (check README or Makefile) before building."))
                     elif ignored is False:

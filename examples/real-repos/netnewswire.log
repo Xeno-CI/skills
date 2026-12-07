@@ -1,0 +1,78 @@
+repo: NetNewsWire
+commit: 70d7fd2ff0be060d0dee5cc2a1caade89ada8827
+
+## project_map
+$ python3 skills/ios-build-doctor/scripts/project_map.py <repo>
+ios-build-doctor project map: OK (0 FAIL, 0 WARN, 0 UNVERIFIED)
+App: NetNewsWire-iOS in NetNewsWire.xcodeproj, scheme NetNewsWire-iOS, configuration Release
+  bundle id com.ranchero.NetNewsWire.iOS, minimum iOS 18.0, Swift 6.2
+Xcode needed: 26.0 or newer (Modules/Account/Package.swift swift-tools-version 6.2)
+Build command: xcodebuild -project 'NetNewsWire.xcodeproj' -scheme 'NetNewsWire-iOS' -configuration Release -destination 'generic/platform=iOS Simulator' build
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## check_signing
+$ python3 skills/ios-signing-check/scripts/check_signing.py <repo>
+OK: NetNewsWire-iOS bundle identifier: com.ranchero.NetNewsWire.iOS.
+OK: NetNewsWire-iOS code sign style: Automatic.
+OK: NetNewsWire-iOS code sign identity: not explicitly set.
+OK: iOS/Resources/NetNewsWire.entitlements: NetNewsWire-iOS entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire-iOS was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire iOS Share Extension bundle identifier: com.ranchero.NetNewsWire.iOS.Share-Extension.
+OK: NetNewsWire iOS Share Extension code sign style: Automatic.
+OK: NetNewsWire iOS Share Extension code sign identity: not explicitly set.
+OK: iOS/ShareExtension/NetNewsWire_iOS_ShareExtension.entitlements: NetNewsWire iOS Share Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire iOS Share Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire iOS Widget Extension bundle identifier: com.ranchero.NetNewsWire.iOS.SpringboardWidgets.
+OK: NetNewsWire iOS Widget Extension code sign style: Automatic.
+OK: NetNewsWire iOS Widget Extension code sign identity: not explicitly set.
+OK: Widget/NetNewsWire_iOS_WidgetExtension.entitlements: NetNewsWire iOS Widget Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire iOS Widget Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire bundle identifier: com.ranchero.NetNewsWire-Evergreen.
+OK: NetNewsWire code sign style: Automatic.
+OK: NetNewsWire code sign identity: not explicitly set.
+OK: Mac/Resources/NetNewsWire.entitlements: NetNewsWire entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Subscribe to Feed bundle identifier: com.ranchero.NetNewsWire-Evergreen.SubscribeToFeed.
+OK: Subscribe to Feed code sign style: Automatic.
+OK: Subscribe to Feed code sign identity: not explicitly set.
+OK: Mac/SafariExtension/Subscribe_to_Feed.entitlements: Subscribe to Feed entitlements plist parses.
+UNVERIFIED: No provisioning profile for Subscribe to Feed was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NetNewsWire Share Extension bundle identifier: com.ranchero.NetNewsWire-Evergreen.Mac.ShareExtension.
+OK: NetNewsWire Share Extension code sign style: Automatic.
+OK: NetNewsWire Share Extension code sign identity: not explicitly set.
+OK: Mac/ShareExtension/ShareExtension.entitlements: NetNewsWire Share Extension entitlements plist parses.
+UNVERIFIED: No provisioning profile for NetNewsWire Share Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+nnw: FAIL=0, WARN=0, UNVERIFIED=7, OK=24
+
+
+## preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py <repo>
+testflight-preflight: project NetNewsWire.xcodeproj, target NetNewsWire-iOS, scheme NetNewsWire-iOS, configuration Release
+WARN app icon iOS/Resources/Assets.xcassets/AppIcon.appiconset/Icon_1024x1024.png: Icon_1024x1024.png has an alpha channel, though every pixel is opaque.
+  fix: Export it without an alpha channel to be safe.
+UNVERIFIED privacy manifest: Whether each PrivacyInfo.xcprivacy is a member of the app target (Copy Bundle Resources) needs Xcode or the built .app.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+PASS: 0 FAIL, 1 WARN, 6 UNVERIFIED, 7 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## detect_stack
+$ python3 skills/ios-without-mac/scripts/detect_stack.py <repo>
+Stack: native-ios (Native iOS)
+create project: macOS no; this OS: Use the framework's project generator or create source files; Mac: Same project generator, if desired; without a Mac: Not needed
+write code: macOS depends; this OS: Edit shared code; native iOS-specific source needs an Apple toolchain for complete validation; Mac: Use Xcode for native iOS source; without a Mac: Remote Mac or CI for native validation
+run on iOS simulator: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac or CI macOS runner; Expo EAS Build for Expo projects
+run on physical iPhone: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: Connect iPhone, select its destination in Xcode or the framework tooling, then run; without a Mac: Remote/cloud Mac or CI macOS runner with device access
+compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
+update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+

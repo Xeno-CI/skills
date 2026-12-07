@@ -1,0 +1,34 @@
+case: wrong-extension-bundle-id
+broken: Share extension bundle id com.thomasricouard.IceCubesShare no longer starts with com.thomasricouard.IceCubesApp.
+skill: ios-signing-check
+$ python3 skills/ios-signing-check/scripts/check_signing.py .
+OK: IceCubesApp bundle identifier: com.thomasricouard.IceCubesApp.
+OK: IceCubesApp code sign style: Automatic.
+OK: IceCubesApp code sign identity: Apple Development.
+OK: IceCubesApp/App/IceCubesApp-release.entitlements: IceCubesApp entitlements plist parses.
+UNVERIFIED: No provisioning profile for IceCubesApp was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: IceCubesNotifications bundle identifier: com.thomasricouard.IceCubesApp.IceCubesNotifications.
+OK: IceCubesNotifications code sign style: Automatic.
+OK: IceCubesNotifications code sign identity: Apple Development.
+OK: IceCubesNotifications/IceCubesNotifications.entitlements: IceCubesNotifications entitlements plist parses.
+UNVERIFIED: No provisioning profile for IceCubesNotifications was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: IceCubesShareExtension bundle identifier: com.thomasricouard.IceCubesShare.
+OK: IceCubesShareExtension code sign style: Automatic.
+OK: IceCubesShareExtension code sign identity: Apple Development.
+OK: IceCubesShareExtension/IceCubesShareExtension.entitlements: IceCubesShareExtension entitlements plist parses.
+FAIL: IceCubesApp.xcodeproj/project.pbxproj:723: Extension bundle identifier com.thomasricouard.IceCubesShare must start with parent app identifier plus '.'.
+UNVERIFIED: No provisioning profile for IceCubesShareExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: IceCubesActionExtension bundle identifier: com.thomasricouard.IceCubesApp.IceCubesActionExtension.
+OK: IceCubesActionExtension code sign style: Automatic.
+OK: IceCubesActionExtension code sign identity: Apple Development.
+OK: IceCubesActionExtension/IceCubesActionExtension.entitlements: IceCubesActionExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for IceCubesActionExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: IceCubesAppWidgetsExtensionExtension bundle identifier: com.thomasricouard.IceCubesApp.IceCubesAppWidgetsExtension.
+OK: IceCubesAppWidgetsExtensionExtension code sign style: Automatic.
+OK: IceCubesAppWidgetsExtensionExtension code sign identity: Apple Development.
+OK: IceCubesAppWidgetsExtension/IceCubesAppWidgetsExtensionExtension.entitlements: IceCubesAppWidgetsExtensionExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for IceCubesAppWidgetsExtensionExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+wrong-extension-bundle-id: FAIL=1, WARN=0, UNVERIFIED=6, OK=20
+EXIT=1

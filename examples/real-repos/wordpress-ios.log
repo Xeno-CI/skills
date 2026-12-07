@@ -1,0 +1,107 @@
+repo: WordPress-iOS
+commit: 6524887431de5e84ad11ff3f5541eac40fd1d5d1
+
+## project_map
+$ python3 skills/ios-build-doctor/scripts/project_map.py <repo>
+ios-build-doctor project map: OK (0 FAIL, 0 WARN, 0 UNVERIFIED)
+App: WordPress in WordPress/WordPress.xcodeproj, scheme WordPress, configuration Release
+  bundle id org.wordpress, minimum iOS 18.0, Swift 5.0
+Build the workspace: WordPress.xcworkspace
+Xcode needed: 16.0 or newer (WordPress/WordPress.xcodeproj objectVersion 77)
+Xcode pinned in .xcode-version: 27.2
+Build command: xcodebuild -workspace 'WordPress.xcworkspace' -scheme 'WordPress' -configuration Release -destination 'generic/platform=iOS Simulator' build
+Other iOS app targets: Jetpack (Jetpack), Reader (Reader), Miniature (Miniature)
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## check_signing
+$ python3 skills/ios-signing-check/scripts/check_signing.py <repo>
+OK: Jetpack bundle identifier: com.automattic.jetpack.
+OK: Jetpack code sign style: Manual.
+OK: Jetpack code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/Jetpack/JetpackRelease.entitlements: Jetpack entitlements plist parses.
+UNVERIFIED: No provisioning profile for Jetpack was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: JetpackStatsWidgets bundle identifier: com.automattic.jetpack.JetpackStatsWidgets.
+OK: JetpackStatsWidgets code sign style: Manual.
+OK: JetpackStatsWidgets code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: Sources/JetpackStatsWidgets/JetpackStatsWidgets.entitlements: JetpackStatsWidgets entitlements plist parses.
+UNVERIFIED: No provisioning profile for JetpackStatsWidgets was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: JetpackShareExtension bundle identifier: com.automattic.jetpack.JetpackShare.
+OK: JetpackShareExtension code sign style: Manual.
+OK: JetpackShareExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressShareExtension/JetpackShare.entitlements: JetpackShareExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for JetpackShareExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: JetpackDraftActionExtension bundle identifier: com.automattic.jetpack.JetpackDraftAction.
+OK: JetpackDraftActionExtension code sign style: Manual.
+OK: JetpackDraftActionExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressDraftActionExtension/JetpackDraftActionExtension.entitlements: JetpackDraftActionExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for JetpackDraftActionExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: JetpackNotificationServiceExtension bundle identifier: com.automattic.jetpack.JetpackNotificationServiceExtension.
+OK: JetpackNotificationServiceExtension code sign style: Manual.
+OK: JetpackNotificationServiceExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressNotificationServiceExtension/JetpackNotificationServiceExtension.entitlements: JetpackNotificationServiceExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for JetpackNotificationServiceExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Miniature bundle identifier: com.automattic.Miniature.
+OK: Miniature code sign style: Automatic.
+OK: Miniature code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: Sources/Reader/Reader.entitlements: Miniature entitlements plist parses.
+UNVERIFIED: No provisioning profile for Miniature was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Reader bundle identifier: com.automattic.readerapp.
+OK: Reader code sign style: Manual.
+OK: Reader code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: Sources/Reader/Reader.entitlements: Reader entitlements plist parses.
+UNVERIFIED: No provisioning profile for Reader was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WordPress bundle identifier: org.wordpress.
+OK: WordPress code sign style: Manual.
+OK: WordPress code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPress.entitlements: WordPress entitlements plist parses.
+UNVERIFIED: No provisioning profile for WordPress was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WordPressShareExtension bundle identifier: org.wordpress.WordPressShare.
+OK: WordPressShareExtension code sign style: Manual.
+OK: WordPressShareExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressShareExtension/WordPressShare.entitlements: WordPressShareExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for WordPressShareExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WordPressDraftActionExtension bundle identifier: org.wordpress.WordPressDraftAction.
+OK: WordPressDraftActionExtension code sign style: Manual.
+OK: WordPressDraftActionExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressDraftActionExtension/WordPressDraftActionExtension.entitlements: WordPressDraftActionExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for WordPressDraftActionExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WordPressNotificationServiceExtension bundle identifier: org.wordpress.WordPressNotificationServiceExtension.
+OK: WordPressNotificationServiceExtension code sign style: Manual.
+OK: WordPressNotificationServiceExtension code sign identity: Apple Distribution: Automattic, Inc. (PZYM8XX95Q).
+OK: WordPress/WordPressNotificationServiceExtension/WordPressNotificationServiceExtension.entitlements: WordPressNotificationServiceExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for WordPressNotificationServiceExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+pods: FAIL=0, WARN=0, UNVERIFIED=12, OK=44
+
+
+## preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py <repo>
+testflight-preflight: project WordPress/WordPress.xcodeproj, target WordPress, scheme WordPress, configuration Release
+WARN build number Sources/WordPress/Info.plist: CFBundleVersion is 27.5.0.1; Apple documents one to three integers, so a four-part build number may be refused.
+UNVERIFIED app icon: Icon set AppIconLegacy was not found in any asset catalog or .icon file under the project folder.
+  fix: Check that AppIconLegacy.appiconset or AppIconLegacy.icon is part of the app target.
+UNVERIFIED privacy manifest: Whether each PrivacyInfo.xcprivacy is a member of the app target (Copy Bundle Resources) needs Xcode or the built .app.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+PASS: 0 FAIL, 1 WARN, 7 UNVERIFIED, 9 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## detect_stack
+$ python3 skills/ios-without-mac/scripts/detect_stack.py <repo>
+Stack: native-ios (Native iOS)
+create project: macOS no; this OS: Use the framework's project generator or create source files; Mac: Same project generator, if desired; without a Mac: Not needed
+write code: macOS depends; this OS: Edit shared code; native iOS-specific source needs an Apple toolchain for complete validation; Mac: Use Xcode for native iOS source; without a Mac: Remote Mac or CI for native validation
+run on iOS simulator: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac or CI macOS runner; Expo EAS Build for Expo projects
+run on physical iPhone: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: Connect iPhone, select its destination in Xcode or the framework tooling, then run; without a Mac: Remote/cloud Mac or CI macOS runner with device access
+compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
+update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+

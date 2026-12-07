@@ -1,0 +1,167 @@
+repo: firefox-ios
+commit: d3a9d5ddb801cd9f80ce9b8eb22f80d2b147a41e
+
+## project_map
+$ python3 skills/ios-build-doctor/scripts/project_map.py <repo>
+ios-build-doctor project map: OK (0 FAIL, 3 WARN, 0 UNVERIFIED)
+App: Client in Client.xcodeproj, scheme Fennec, configuration Debug
+  bundle id org.mozilla.ios.Fennec, minimum iOS 15.0, Swift 6.0
+Xcode needed: 16.0 or newer (Client.xcodeproj objectVersion 70)
+Build command: xcodebuild -project 'Client.xcodeproj' -scheme 'Fennec' -configuration Debug -destination 'generic/platform=iOS Simulator' build
+WARN package-branch-pin: https://github.com/nbhasin2/GCDWebServer.git follows branch master (Client.xcodeproj)
+  fix: Pin it to a version or a revision so a new commit upstream cannot break the build.
+WARN package-branch-pin: https://github.com/nbhasin2/Fuzi.git follows branch master (Client.xcodeproj)
+  fix: Pin it to a version or a revision so a new commit upstream cannot break the build.
+WARN package-branch-pin: https://github.com/mozilla-mobile/MappaMundi.git follows branch master (Client.xcodeproj)
+  fix: Pin it to a version or a revision so a new commit upstream cannot break the build.
+Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## check_signing
+$ python3 skills/ios-signing-check/scripts/check_signing.py <repo>
+OK: Client bundle identifier: org.mozilla.ios.Fennec.
+OK: Client code sign style: Automatic.
+OK: Client code sign identity: Apple Development.
+OK: Client/Entitlements/FennecApplication.entitlements: Client entitlements plist parses.
+UNVERIFIED: No provisioning profile for Client was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: CredentialProvider bundle identifier: org.mozilla.ios.Fennec.CredentialProvider.
+OK: CredentialProvider code sign style: Automatic.
+OK: CredentialProvider code sign identity: Apple Development.
+OK: CredentialProvider/CredentialProviderFennec.entitlements: CredentialProvider entitlements plist parses.
+UNVERIFIED: No provisioning profile for CredentialProvider was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: NotificationService bundle identifier: org.mozilla.ios.Fennec.NotificationService.
+OK: NotificationService code sign style: Automatic.
+OK: NotificationService code sign identity: Apple Development.
+OK: Extensions/Entitlements/Fennec.entitlements: NotificationService entitlements plist parses.
+UNVERIFIED: No provisioning profile for NotificationService was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: ShareTo bundle identifier: org.mozilla.ios.Fennec.ShareTo.
+OK: ShareTo code sign style: Automatic.
+OK: ShareTo code sign identity: Apple Development.
+OK: Extensions/Entitlements/Fennec.entitlements: ShareTo entitlements plist parses.
+UNVERIFIED: No provisioning profile for ShareTo was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: WidgetKitExtension bundle identifier: org.mozilla.ios.Fennec.WidgetKit.
+OK: WidgetKitExtension code sign style: Automatic.
+OK: WidgetKitExtension code sign identity: Apple Development.
+OK: Extensions/Entitlements/Fennec.entitlements: WidgetKitExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for WidgetKitExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Sticker bundle identifier: org.mozilla.ios.Fennec.Sticker.
+OK: Sticker code sign style: Automatic.
+OK: Sticker code sign identity: Apple Development.
+UNVERIFIED: No provisioning profile for Sticker was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: ActionExtension bundle identifier: org.mozilla.ios.Fennec.ActionExtension.
+OK: ActionExtension code sign style: Automatic.
+OK: ActionExtension code sign identity: Apple Development.
+OK: Extensions/Entitlements/Fennec.entitlements: ActionExtension entitlements plist parses.
+UNVERIFIED: No provisioning profile for ActionExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
+OK: Client bundle identifier: org.mozilla.ios.FennecEnterprise.
+OK: Client code sign style: Manual.
+OK: Client code sign identity: iPhone Developer.
+OK: Client/Entitlements/FennecEnterpriseApplication.entitlements: Client entitlements plist parses.
+OK: CredentialProvider bundle identifier: org.mozilla.ios.FennecEnterprise.Credential-Provider.
+OK: CredentialProvider code sign style: Manual.
+OK: CredentialProvider code sign identity: iPhone Developer.
+OK: CredentialProvider/CredentialProvider.entitlements: CredentialProvider entitlements plist parses.
+OK: NotificationService bundle identifier: org.mozilla.ios.FennecEnterprise.NotificationService.
+OK: NotificationService code sign style: Manual.
+OK: NotificationService code sign identity: iPhone Developer.
+OK: Extensions/Entitlements/FennecEnterprise.entitlements: NotificationService entitlements plist parses.
+OK: ShareTo bundle identifier: org.mozilla.ios.FennecEnterprise.ShareTo.
+OK: ShareTo code sign style: Manual.
+OK: ShareTo code sign identity: iPhone Developer.
+OK: Extensions/Entitlements/FennecEnterprise.entitlements: ShareTo entitlements plist parses.
+OK: WidgetKitExtension bundle identifier: org.mozilla.ios.FennecEnterprise.Widget-Kit.
+OK: WidgetKitExtension code sign style: Manual.
+OK: WidgetKitExtension code sign identity: iPhone Developer.
+OK: Extensions/Entitlements/FennecEnterprise.entitlements: WidgetKitExtension entitlements plist parses.
+OK: Sticker bundle identifier: org.mozilla.ios.FennecEnterprise.Sticker.
+OK: Sticker code sign style: Manual.
+OK: Sticker code sign identity: iPhone Developer.
+OK: ActionExtension bundle identifier: org.mozilla.ios.FennecEnterprise.ActionExtension.
+OK: ActionExtension code sign style: Manual.
+OK: ActionExtension code sign identity: iPhone Developer.
+OK: Extensions/Entitlements/FennecEnterprise.entitlements: ActionExtension entitlements plist parses.
+OK: Client bundle identifier: org.mozilla.ios.Firefox.
+OK: Client code sign style: Manual.
+OK: Client code sign identity: iPhone Distribution.
+OK: Client/Entitlements/FirefoxApplication.entitlements: Client entitlements plist parses.
+OK: CredentialProvider bundle identifier: org.mozilla.ios.Firefox.CredentialProvider.
+OK: CredentialProvider code sign style: Manual.
+OK: CredentialProvider code sign identity: iPhone Distribution.
+OK: CredentialProvider/CredentialProviderFirefox.entitlements: CredentialProvider entitlements plist parses.
+OK: NotificationService bundle identifier: org.mozilla.ios.Firefox.NotificationService.
+OK: NotificationService code sign style: Manual.
+OK: NotificationService code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/Firefox.entitlements: NotificationService entitlements plist parses.
+OK: ShareTo bundle identifier: org.mozilla.ios.Firefox.ShareTo.
+OK: ShareTo code sign style: Manual.
+OK: ShareTo code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/Firefox.entitlements: ShareTo entitlements plist parses.
+OK: WidgetKitExtension bundle identifier: org.mozilla.ios.Firefox.WidgetKit.
+OK: WidgetKitExtension code sign style: Manual.
+OK: WidgetKitExtension code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/Firefox.entitlements: WidgetKitExtension entitlements plist parses.
+OK: Sticker bundle identifier: org.mozilla.ios.Firefox.Sticker.
+OK: Sticker code sign style: Manual.
+OK: Sticker code sign identity: iPhone Distribution.
+OK: ActionExtension bundle identifier: org.mozilla.ios.Firefox.ActionExtension.
+OK: ActionExtension code sign style: Manual.
+OK: ActionExtension code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/Firefox.entitlements: ActionExtension entitlements plist parses.
+OK: Client bundle identifier: org.mozilla.ios.FirefoxBeta.
+OK: Client code sign style: Manual.
+OK: Client code sign identity: iPhone Distribution.
+OK: Client/Entitlements/FirefoxBetaApplication.entitlements: Client entitlements plist parses.
+OK: CredentialProvider bundle identifier: org.mozilla.ios.FirefoxBeta.CredentialProvider.
+OK: CredentialProvider code sign style: Manual.
+OK: CredentialProvider code sign identity: iPhone Distribution.
+OK: CredentialProvider/CredentialProviderFirefoxBeta.entitlements: CredentialProvider entitlements plist parses.
+OK: NotificationService bundle identifier: org.mozilla.ios.FirefoxBeta.NotificationService2.
+OK: NotificationService code sign style: Manual.
+OK: NotificationService code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/FirefoxBeta.entitlements: NotificationService entitlements plist parses.
+OK: ShareTo bundle identifier: org.mozilla.ios.FirefoxBeta.ShareTo.
+OK: ShareTo code sign style: Manual.
+OK: ShareTo code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/FirefoxBeta.entitlements: ShareTo entitlements plist parses.
+OK: WidgetKitExtension bundle identifier: org.mozilla.ios.FirefoxBeta.WidgetKit.
+OK: WidgetKitExtension code sign style: Manual.
+OK: WidgetKitExtension code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/FirefoxBeta.entitlements: WidgetKitExtension entitlements plist parses.
+OK: Sticker bundle identifier: org.mozilla.ios.FirefoxBeta.Sticker.
+OK: Sticker code sign style: Manual.
+OK: Sticker code sign identity: iPhone Distribution.
+OK: ActionExtension bundle identifier: org.mozilla.ios.FirefoxBeta.ActionExtension.
+OK: ActionExtension code sign style: Manual.
+OK: ActionExtension code sign identity: iPhone Distribution.
+OK: Extensions/Entitlements/FirefoxBeta.entitlements: ActionExtension entitlements plist parses.
+UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+firefox-ios: FAIL=0, WARN=0, UNVERIFIED=8, OK=108
+
+
+## preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py <repo>
+testflight-preflight: project Client.xcodeproj, target Client, scheme Fennec, configuration Debug
+UNVERIFIED privacy manifest: Whether each PrivacyInfo.xcprivacy is a member of the app target (Copy Bundle Resources) needs Xcode or the built .app.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+PASS: 0 FAIL, 0 WARN, 6 UNVERIFIED, 9 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+
+
+## detect_stack
+$ python3 skills/ios-without-mac/scripts/detect_stack.py <repo>
+Stack: native-ios (Native iOS)
+create project: macOS no; this OS: Use the framework's project generator or create source files; Mac: Same project generator, if desired; without a Mac: Not needed
+write code: macOS depends; this OS: Edit shared code; native iOS-specific source needs an Apple toolchain for complete validation; Mac: Use Xcode for native iOS source; without a Mac: Remote Mac or CI for native validation
+run on iOS simulator: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac or CI macOS runner; Expo EAS Build for Expo projects
+run on physical iPhone: macOS yes; this OS: Run available static checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: Connect iPhone, select its destination in Xcode or the framework tooling, then run; without a Mac: Remote/cloud Mac or CI macOS runner with device access
+compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swift source and run platform-independent tooling available in the repository; Mac: xcodebuild -project <app>.xcodeproj -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' build; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
+upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
+update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+

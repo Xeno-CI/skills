@@ -1,0 +1,21 @@
+case: missing-camera-purpose-string
+broken: INFOPLIST_KEY_NSCameraUsageDescription removed from both app configurations; the app still sets sourceType = .camera.
+skill: testflight-preflight
+$ python3 skills/testflight-preflight/scripts/preflight.py .
+testflight-preflight: project IceCubesApp.xcodeproj, target IceCubesApp, scheme IceCubesApp, configuration Release
+UNVERIFIED app icon: Icon set AppIcon was not found in any asset catalog or .icon file under the project folder.
+  fix: Check that AppIcon.appiconset or AppIcon.icon is part of the app target.
+WARN privacy manifest IceCubesApp/Info.plist: No PrivacyInfo.xcprivacy was found in the project.
+  fix: Add PrivacyInfo.xcprivacy to the app target, declaring tracking, collected data and the required-reason APIs the app uses.
+FAIL [ITMS-91053] required reason API IceCubesApp/App/Main/AppView.swift:34: UserDefaults is used here but no privacy manifest declares NSPrivacyAccessedAPICategoryUserDefaults.
+  fix: Add an NSPrivacyAccessedAPITypes entry for NSPrivacyAccessedAPICategoryUserDefaults with the approved reason code that matches this use.
+UNVERIFIED third-party SDK privacy: Pods, Carthage frameworks and binary SDKs were not scanned; each must ship its own privacy manifest.
+FAIL [ITMS-90683] purpose string Packages/StatusKit/Sources/StatusKit/Editor/Components/CameraPickerView.swift:29: This code asks for camera access but Info.plist has no NSCameraUsageDescription; iOS terminates the app at that call and review rejects it.
+  fix: Add NSCameraUsageDescription with one sentence saying why the app needs camera.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the bundle ID is registered and an app record exists.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps / Free Apps agreement is active.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
+UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
+FAIL: 2 FAIL, 1 WARN, 6 UNVERIFIED, 6 OK
+Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+EXIT=1
