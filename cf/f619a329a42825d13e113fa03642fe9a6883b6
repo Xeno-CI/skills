@@ -1,0 +1,50 @@
+examples/README.md
+  h_e90f0321dd544b 1-38
+examples/broken-on-purpose/deleted-xcconfig.log
+  h_e90f0321dd544b 1-13
+examples/broken-on-purpose/missing-camera-purpose-string.log
+  h_e90f0321dd544b 1-21
+examples/broken-on-purpose/missing-entitlements-file.log
+  h_e90f0321dd544b 1-38
+examples/broken-on-purpose/transparent-icon.log
+  h_e90f0321dd544b 1-16
+examples/broken-on-purpose/wrong-extension-bundle-id.log
+  h_e90f0321dd544b 1-34
+examples/broken-on-purpose/wrong-scheme.log
+  h_e90f0321dd544b 1-18
+examples/real-repos/bluesky-social-app-expo.log
+  h_e90f0321dd544b 1-17
+examples/real-repos/firefox-ios.log
+  h_e90f0321dd544b 1-167
+examples/real-repos/icecubesapp.log
+  h_e90f0321dd544b 1-76
+examples/real-repos/ionic-photo-gallery-capacitor.log
+  h_e90f0321dd544b 1-17
+examples/real-repos/kickstarter-ios.log
+  h_e90f0321dd544b 1-57
+examples/real-repos/localsend-flutter.log
+  h_e90f0321dd544b 1-17
+examples/real-repos/mattermost-mobile-rn.log
+  h_e90f0321dd544b 1-16
+examples/real-repos/netnewswire.log
+  h_e90f0321dd544b 1-78
+examples/real-repos/wikipedia-ios.log
+  h_e90f0321dd544b 1-128
+examples/real-repos/wordpress-ios.log
+  h_e90f0321dd544b 1-107
+skills/ios-build-doctor/scripts/diagnose_log.py
+  h_e90f0321dd544b 25
+skills/ios-build-doctor/scripts/project_map.py
+  h_e90f0321dd544b 4,50-61,200-201
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cff619a329a42825d13e113fa03642fe9a6883b6",
+  "prompts": {},
+  "humans": {
+    "h_e90f0321dd544b": {
+      "author": "001005HS <99410048+001005HS@users.noreply.github.com>"
+    }
+  }
+}
