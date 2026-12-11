@@ -9,5 +9,5 @@ Xcode needed: 26.0 or newer (Packages/Account/Package.swift swift-tools-version 
 Build command: xcodebuild -project 'IceCubesApp.xcodeproj' -scheme 'IceCubesApp' -configuration Release -destination 'generic/platform=iOS Simulator' build
 FAIL xcconfig-missing: IceCubesApp (Release) uses IceCubesApp-release.xcconfig, which is not in the checkout
   fix: Restore the file or remove the base configuration reference in the project.
-Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling and running the app. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 EXIT=1

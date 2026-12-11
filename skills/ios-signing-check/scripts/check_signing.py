@@ -341,7 +341,7 @@ def main() -> int:
                 location = finding["file"] + (f":{finding['line']}" if finding.get("line") else "") + ": "
             print(f"{finding['status']}: {location}{finding['message']}")
         if sys.platform != "darwin":
-            print("Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.")
+            print("Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.")
         statuses = ", ".join(f"{status}={sum(f['status'] == status for f in result['findings'])}" for status in ("FAIL", "WARN", "UNVERIFIED", "OK"))
         print(f"{os.path.basename(result['project'])}: {statuses}")
     return 1 if failures else 0

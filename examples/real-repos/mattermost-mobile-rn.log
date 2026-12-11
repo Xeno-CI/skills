@@ -12,5 +12,5 @@ compile iOS binary: macOS yes; this OS: Run available checks instead: npx tsc --
 sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
 upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
 update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
-Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 

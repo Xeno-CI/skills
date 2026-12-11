@@ -17,7 +17,7 @@ SWIFT_TOOLS_MIN_XCODE = {
     "6.0": "16.0", "6.1": "16.3", "6.2": "26.0",
 }
 
-MAC_LINE = "Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows."
+MAC_LINE = "Needs a Mac: compiling and running the app. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows."
 
 
 def finding(status: str, ident: str, evidence: str, fix: str) -> Dict[str, str]:

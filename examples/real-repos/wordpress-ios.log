@@ -11,7 +11,7 @@ Xcode needed: 16.0 or newer (WordPress/WordPress.xcodeproj objectVersion 77)
 Xcode pinned in .xcode-version: 27.2
 Build command: xcodebuild -workspace 'WordPress.xcworkspace' -scheme 'WordPress' -configuration Release -destination 'generic/platform=iOS Simulator' build
 Other iOS app targets: Jetpack (Jetpack), Reader (Reader), Miniature (Miniature)
-Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling and running the app. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 
 
 ## check_signing
@@ -72,7 +72,7 @@ OK: WordPressNotificationServiceExtension code sign identity: Apple Distribution
 OK: WordPress/WordPressNotificationServiceExtension/WordPressNotificationServiceExtension.entitlements: WordPressNotificationServiceExtension entitlements plist parses.
 UNVERIFIED: No provisioning profile for WordPressNotificationServiceExtension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
 UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
-Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 pods: FAIL=0, WARN=0, UNVERIFIED=12, OK=44
 
 
@@ -89,7 +89,7 @@ UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps
 UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
 UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
 PASS: 0 FAIL, 1 WARN, 7 UNVERIFIED, 9 OK
-Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: archiving and uploading the build. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 
 
 ## detect_stack
@@ -103,5 +103,5 @@ compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swi
 sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
 upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
 update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
-Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 

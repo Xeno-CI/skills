@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import xcproj
 
-MAC_LINE = "Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows."
+MAC_LINE = "Needs a Mac: archiving and uploading the build. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows."
 
 THIRD_PARTY_DIRS = {"Pods", "Carthage", "SourcePackages", ".build", "vendor", "ThirdParty", "Vendor"}
 TEST_DIR_HINTS = ("Tests", "UITests", "Test", "Specs", "Mocks", "Fixtures", "Preview Content", "Previews")

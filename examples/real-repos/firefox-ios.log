@@ -14,7 +14,7 @@ WARN package-branch-pin: https://github.com/nbhasin2/Fuzi.git follows branch mas
   fix: Pin it to a version or a revision so a new commit upstream cannot break the build.
 WARN package-branch-pin: https://github.com/mozilla-mobile/MappaMundi.git follows branch master (Client.xcodeproj)
   fix: Pin it to a version or a revision so a new commit upstream cannot break the build.
-Needs a Mac: compiling and running the app. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling and running the app. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 
 
 ## check_signing
@@ -135,7 +135,7 @@ OK: ActionExtension code sign style: Manual.
 OK: ActionExtension code sign identity: iPhone Distribution.
 OK: Extensions/Entitlements/FirefoxBeta.entitlements: ActionExtension entitlements plist parses.
 UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
-Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 firefox-ios: FAIL=0, WARN=0, UNVERIFIED=8, OK=108
 
 
@@ -149,7 +149,7 @@ UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps
 UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
 UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
 PASS: 0 FAIL, 0 WARN, 6 UNVERIFIED, 9 OK
-Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: archiving and uploading the build. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 
 
 ## detect_stack
@@ -163,5 +163,5 @@ compile iOS binary: macOS yes; this OS: Run available checks instead: Review Swi
 sign: macOS yes; this OS: Prepare bundle ID, certificates and provisioning details; signing is performed by the Mac build service; Mac: Sign the archive with an Apple distribution identity and provisioning profile; without a Mac: Remote/cloud Mac, CI macOS runner, or framework cloud build when available
 upload to TestFlight/App Store: macOS depends; this OS: Expo: eas submit --platform ios; other stacks: upload signed build via a Mac upload workflow; Mac: Upload the signed archive with Xcode or Transporter; without a Mac: Expo EAS Submit from Linux/Windows; otherwise remote Mac or CI upload
 update JS/web bundle over the air: macOS depends; this OS: Expo: eas update; other stacks: use only a configured OTA system and its documented command; Mac: No Mac for JS/web-only changes when the configured OTA service supports them; without a Mac: Expo EAS Update for compatible Expo apps; otherwise configured framework OTA service
-Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 
