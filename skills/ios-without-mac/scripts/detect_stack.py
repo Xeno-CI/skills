@@ -209,7 +209,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             location = item["file"] + (":" + item["line"] if "line" in item else "")
             print(f"{item['status']} {location}: {item['message']}")
         if any(row["needs_macos"] == "yes" for row in data["steps"]) and sys.platform != "darwin":
-            print("Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.")
+            print("Needs a Mac: compiling, signing, and simulator/device runs. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.")
     return 1 if any(item["status"] == "FAIL" for item in data["findings"]) else 0
 
 

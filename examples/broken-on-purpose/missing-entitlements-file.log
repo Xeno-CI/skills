@@ -33,6 +33,6 @@ OK: NetNewsWire Share Extension code sign identity: not explicitly set.
 OK: Mac/ShareExtension/ShareExtension.entitlements: NetNewsWire Share Extension entitlements plist parses.
 UNVERIFIED: No provisioning profile for NetNewsWire Share Extension was available; profile expiry, type, team, entitlement, and certificate membership checks were skipped. Obtain a profile from Xcode > Settings > Accounts or developer.apple.com and pass --profile or --profiles-dir.
 UNVERIFIED: Keychain private-key presence was not checked because this host is not macOS; match a signing identity on a Mac.
-Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: verify keychain identities, archive, and sign. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 missing-entitlements-file: FAIL=1, WARN=0, UNVERIFIED=7, OK=23
 EXIT=1

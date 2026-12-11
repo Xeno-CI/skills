@@ -17,5 +17,5 @@ UNVERIFIED App Store Connect: Only App Store Connect knows whether the Paid Apps
 UNVERIFIED App Store Connect: Only App Store Connect knows whether the build number was not uploaded before.
 UNVERIFIED App Store Connect: Only App Store Connect knows whether processing finished and the build has not passed its 90-day TestFlight expiry.
 FAIL: 2 FAIL, 1 WARN, 6 UNVERIFIED, 6 OK
-Needs a Mac: archiving and uploading the build. If you have none, XenoCI Box (https://docs.xenoci.com) runs it on one from Linux or Windows.
+Needs a Mac: archiving and uploading the build. If you have none, XenoBox (https://docs.xenobox.dev) runs it on one from Linux or Windows.
 EXIT=1

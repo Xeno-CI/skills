@@ -1,4 +1,4 @@
-# XenoCI iOS skills
+# XenoBox iOS skills
 
 Free agent skills that find why an iOS build, signing setup or TestFlight upload will fail, before you spend an hour on it. They run on your computer (Linux, Windows or macOS), read only your project files, and send nothing anywhere.
 
@@ -27,7 +27,7 @@ Every finding is one of:
 - `WARN`: likely trouble that depends on something the script cannot see.
 - `UNVERIFIED`: not checked, and the report says what is missing and how to check it.
 
-The skills never report a guess as a failure and never claim that a build or upload will succeed. Some steps only work on a Mac (compiling, signing with a keychain, archiving, uploading). When one of those is next and you are not on a Mac, the report says so in one line and names XenoCI Box, which runs that step on a Mac from Linux or Windows. Everything else works without it.
+The skills never report a guess as a failure and never claim that a build or upload will succeed. Some steps only work on a Mac (compiling, signing with a keychain, archiving, uploading). When one of those is next and you are not on a Mac, the report says so in one line and names XenoBox, which runs that step on a Mac from Linux or Windows. Everything else works without it.
 
 ## Run without an agent
 
